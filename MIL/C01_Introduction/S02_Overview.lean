@@ -163,3 +163,29 @@ theorem add_right_cancel (h : a + b = c + b) : a = c := by
   rw [← add_neg_cancel_right a b, h, add_neg_cancel_right]
 
 end MyRing
+
+
+example (x q : ℕ) : 37 * x + q = 37 * x + q := by
+rfl
+-- reflexivity: both sides are definitionally equal
+
+example (x y : ℕ) (h : y = x + 7) : 2 * y = 2 * (x + 7) := by
+rw [h]
+
+theorem one_eq_succ_zero : 1 = Nat.succ 0 := by
+rfl
+
+theorem two_eq_succ_one : 2 = Nat.succ 1 := by
+rfl
+
+theorem three_eq_succ_two : 3 = Nat.succ 2 := by
+rfl
+
+theorem four_eq_succ_three : 4 = Nat.succ 3 := by
+rfl
+
+example : 2 = succ (succ 0) := by
+rw [<- one_eq_succ_zero]
+
+example (a b c : ℕ) : a + (b + 0) + (c + 0) = a + b + c := by
+rw [Nat.add_zero, Nat.add_zero]
